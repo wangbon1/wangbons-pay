@@ -46,6 +46,10 @@ Then register your webhook in Waffo: URL `https://<worker>.<subdomain>.workers.d
 - **Idempotency note:** webhook storage is append-only in KV for auditing. If you add fulfilment (emailing files), make it idempotent on `event.id` / `data.orderId`.
 - **Runtime:** needs the `nodejs_compat` compatibility flag (the SDK uses Node crypto). Workers bundle ≈ 80 KiB.
 
+## Email fulfilment
+
+When `BREVO_API_KEY` is set, a verified `order.completed` webhook sends a Brevo transactional email to `data.buyerEmail` with the product ZIP attached (the ZIP is stored base64 in KV as `kit:zip.b64`). Fulfilment is deduplicated on `eventId` with `fulfilled:<eventId>` KV keys. Optional vars: `EMAIL_FROM` (verified Brevo sender, default `wangbon3@outlook.com`), `ORDER_BCC`.
+
 ## Status
 
-Deployed and live for the **test** flow on wangbons (order + webhook verified end to end). The Waffo production payment path is pending Waffo's store approval; Creem is the live merchant of record on [shop.wangbon.xyz](https://shop.wangbon.xyz/).
+Waffo **production** checkout is live: `/api/checkout` returns a 302 to the hosted checkout, and the production webhook (`order.completed`, `checkout.completed`) is registered. Email fulfilment is deployed and shows `emailConfigured:false` in `/health` until `BREVO_API_KEY` is set. Creem stays the primary checkout on shop.wangbon.xyz until the Waffo button is enabled.
