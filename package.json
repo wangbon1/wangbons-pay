@@ -1,0 +1,17 @@
+{
+  "name": "wangbons-pay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker: Waffo Pancake checkout creation + signed webhook receiver for wangbons",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "dependencies": {
+    "@waffo/pancake-ts": "^0.30.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.165.0"
+  }
+}

@@ -1,0 +1,17 @@
+name = "wangbons-pay"
+main = "index.js"
+compatibility_date = "2026-12-18"
+compatibility_flags = ["nodejs_compat"]
+
+[observability]
+enabled = true
+
+# Create with: npx wrangler kv namespace create ORDERS
+[[kv_namespaces]]
+binding = "ORDERS"
+id = "<YOUR_KV_NAMESPACE_ID>"
+
+[vars]
+WAFFO_ENV = "prod"
+WAFFO_PRODUCT_ID = "<YOUR_WAFFO_PRODUCT_ID>"
+WAFFO_SUCCESS_URL = "https://shop.wangbon.xyz/"
